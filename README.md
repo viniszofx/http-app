@@ -1,208 +1,56 @@
 # HTTP Testing App
 
-## Overview
+Aplicativo mobile para testar conexões HTTP e controlar estados de energia (power) de dispositivos na rede local.
 
-A React Native application for testing HTTP connections and managing power states with development mode features.
+## Stack
 
-## Screenshots
+- React Native + Expo 53 (Expo Router)
+- TypeScript
+- Jest (jest-expo)
 
-### Welcome Screen
+## Telas
+
+### Boas-vindas
 
 ![Welcome Screen](./assets/welcome.png)
 
-- Simple welcome screen
-- Continue button to access main features
-
-### HTTP Service Tab
+### Serviço HTTP
 
 ![HTTP Service](./assets/http-service.png)
 
-- IP address and port input
-- HTTP method selection (GET, POST, PUT, DELETE)
-- Test connection button
-- Send request button
-- Development mode toggle
+- Campo de IP e porta do dispositivo
+- Seleção de método HTTP (GET, POST, PUT, DELETE)
+- Botões de testar conexão e enviar requisição
+- Modo de desenvolvimento (development mode)
 
-### Power Control Tab
+### Controle de energia
 
 ![Power Control](./assets/power-control.png)
 
-- ON/OFF state buttons
-- Current state display
-- Test connection integration
-- Development mode support
+- Botões de estado ON/OFF enviados ao dispositivo
 
-## Table of Contents
+## Como rodar
 
-- Features
-- Installation
-- Usage
-- Development
-- API Reference
-
-## Features
-
-### HTTP Service
-
-- IP address validation
-- Custom port configuration (default: 80)
-- Multiple HTTP methods support
-- Connection testing
-- Development mode logging
-- Response status monitoring
-
-### Power Control
-
-- Visual state indicators
-- ON/OFF toggle buttons
-- Status feedback
-- Automatic connection verification
-- Development mode logging
-
-### Development Tools
-
-- Enhanced error messages
-- Network request logging
-- Connection status tracking
-- Visual feedback for all actions
-- Debug information display
-
-## Installation
+Pré-requisitos: Node.js 18+ e pnpm.
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/http-app.git
-
-# Navigate to project directory
-cd http-app
-
-# Install dependencies
-npm install
+pnpm install
+pnpm start        # Expo — abra no celular com o Expo Go ou em emulador
+pnpm android      # Android
+pnpm ios          # iOS
+pnpm web          # Web
 ```
 
-## Usage
-
-### HTTP Service Tab
-
-1. Enter target IP address
-2. Set port (default: 80)
-3. Select HTTP method
-4. Test connection
-5. Send requests
-
-### Power Control Tab
-
-1. Verify connection
-2. Toggle power state (ON/OFF)
-3. Monitor status changes
-
-### Development Mode
-
-- Toggle development mode for enhanced logging
-- View detailed connection status
-- Monitor network requests
-- Debug connection issues
-
-## Development
-
-### Project Structure
+## Estrutura
 
 ```
-http-app/
-├── app/
-│   └── httpservice/
-│       ├── index.tsx         # Main container
-│       ├── HttpServiceTab.tsx    # HTTP testing
-│       └── PowerControlTab.tsx   # Power control
-├── package.json
-└── README.md
+├── app/           # Rotas (Expo Router): index e httpservice/
+├── components/    # Componentes de interface
+├── constants/     # Constantes do app
+└── assets/        # Imagens e capturas
 ```
 
-### Components
+## Autor
 
-#### HttpServiceTab Props
-
-```typescript
-type HttpServiceTabProps = {
-  ipAddress: string;
-  setIpAddress: (ip: string) => void;
-  port: string;
-  setPort: (port: string) => void;
-  selectedMethod: string;
-  setSelectedMethod: (method: string) => void;
-  connectionStatus: "none" | "success" | "error";
-  setConnectionStatus: (status: "none" | "success" | "error") => void;
-  renderConnectionStatus: () => React.ReactNode;
-  isDevelopmentMode?: boolean;
-};
-```
-
-#### PowerControlTab Props
-
-```typescript
-type PowerControlTabProps = {
-  ipAddress: string;
-  port: string;
-  powerState: string;
-  handlePowerToggle: (state: "ON" | "OFF") => Promise<void>;
-  isDevelopmentMode: boolean;
-};
-```
-
-### Running the App
-
-```bash
-# Start Metro bundler
-npm start
-
-# Run on Android
-npm run android
-
-# Run on iOS
-npm run ios
-```
-
-## API Reference
-
-### Connection Testing
-
-```typescript
-const checkConnection = async (ip: string): Promise<boolean>
-```
-
-### Power Control
-
-```typescript
-const handlePowerToggle = async (state: "ON" | "OFF"): Promise<void>
-```
-
-### Development Tools
-
-- Console logging
-- Connection status monitoring
-- Error tracking
-- Network request debugging
-
-## Error Handling
-
-- IP validation
-- Connection failures
-- Network timeouts
-- Server errors
-
-## Contributing
-
-1. Fork the repository
-2. Create feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open Pull Request
-
-## License
-
-Distributed under the ISC License. See `LICENSE` for more information.
-
-## Contact
-
-Vinicius Souza - [@viniszofx](https://viniccius.com.br)
-Project Link: [https://github.com/viniszofx/http-app](https://github.com/viniszofx/http-app)
+Osiris Vinicius Mendes de Souza — desenvolvedor full stack.
+[viniccius.com.br](https://www.viniccius.com.br) · [LinkedIn](https://www.linkedin.com/in/viniszofx/) · [GitHub](https://github.com/viniszofx)
